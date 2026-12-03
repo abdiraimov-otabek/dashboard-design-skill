@@ -213,7 +213,7 @@ function Rolling({ text }: { text: string }) {          // pass the formatted st
 ```ts
 // Compact money that never shows more than exists: $1,299.99 → "$1.2K".
 const compactMoney = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact',
-  maximumFractionDigits: 1, roundingMode: 'trunc' });
+  minimumFractionDigits: 0, maximumFractionDigits: 1, roundingMode: 'trunc' });
 ```
 
 Morphing charts: keep each bar's element keyed by its date (not its index) so a range change transitions the same

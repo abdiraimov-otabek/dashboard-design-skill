@@ -7,7 +7,9 @@ CSS on the same tokens (`bg-accent/15` → `background: color-mix(in srgb, var(-
 ## Numbers
 
 ```ts
-const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }); // 1.2k, 3.4M
+// Compact values truncate: 999,999 is "999.9K", never "1M" (a rounded-up card claims more than exists).
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1, roundingMode: 'trunc' }); // 1.2k, 3.4M
+const compactUsd = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1, roundingMode: 'trunc' }); // $999.9K, $4K
 export const int = (n: number) => Math.round(n).toLocaleString('en');
 export const usd = (n: number, digits = 0) => n.toLocaleString('en', { style: 'currency', currency: 'USD', maximumFractionDigits: digits });
 /** Share of a total: never "0.0%" for a real but tiny share. */

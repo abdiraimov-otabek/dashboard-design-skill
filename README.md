@@ -7,7 +7,7 @@
 
 <br><br>
 
-[![Version](https://img.shields.io/badge/version-2.3.0-3e63dd?style=flat-square)](#changelog) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)](#install) [![Web and SwiftUI](https://img.shields.io/badge/web_·_SwiftUI-both-17171a?style=flat-square)](#whats-inside) [![Works with Codex, Gemini CLI and Cursor](https://img.shields.io/badge/works_with-Codex_·_Gemini_CLI_·_Cursor-2f2f2f?style=flat-square)](#install) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/abdiraimov-otabek/dashboard-design-skill?style=flat-square&color=e3b341)](https://github.com/abdiraimov-otabek/dashboard-design-skill/stargazers)
+[![Version](https://img.shields.io/badge/version-2.3.1-3e63dd?style=flat-square)](#changelog) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square)](#install) [![Web and SwiftUI](https://img.shields.io/badge/web_·_SwiftUI-both-17171a?style=flat-square)](#whats-inside) [![Works with Codex, Gemini CLI and Cursor](https://img.shields.io/badge/works_with-Codex_·_Gemini_CLI_·_Cursor-2f2f2f?style=flat-square)](#install) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043?style=flat-square)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/abdiraimov-otabek/dashboard-design-skill?style=flat-square&color=e3b341)](https://github.com/abdiraimov-otabek/dashboard-design-skill/stargazers)
 
 **[Quick start](#quick-start)** · [Examples](#three-screens-built-with-the-skill) · [How it works](#how-it-works) · [Layouts](#eight-named-layouts) · [Playbooks](#ten-playbooks) · [Components](#components) · [Install](#install) · [FAQ](#faq)
 
@@ -304,7 +304,7 @@ skills/dashboard-design/
   tooltip, the legend as the control, a meter with its cap and its action, digits that hold still and roll,
   every mark opening its detail, polite live updates, status by shape, runs that condense, the bulk bar, views
   that switch in place. Web and SwiftUI code.
-- **Honest compact money**: balances truncate, never round up ($999,999 is "$999.9K", not "$1.0M").
+- **Honest compact numbers**: compact values truncate, never round up ($999,999 is "$999.9K", not "$1M"), in the React, SwiftUI and motion snippets alike (2.3.1).
 - **Trace waterfall** for agent runs, request traces and deploys: one time axis, waits hatched, the failed step the
   only warm bar. React and SwiftUI code.
 - **Works in every agent**: Codex and Gemini CLI install it as a plugin or extension, and `npx skills add` puts it
