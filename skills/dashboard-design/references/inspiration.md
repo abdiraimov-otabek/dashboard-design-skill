@@ -5,6 +5,9 @@ A study of dashboard design posts on X (24 November 2026): eight searches ("dash
 197 posts by 127 authors. The 64 most-liked posts by designers were looked at one by one; 43 of them are
 dashboards (the rest were chat apps, landing pages and course covers). Counts below are "posts that do it / 45".
 
+For motion and interaction (hover, live numbers, drill-through, bulk actions), the companion study of 104 refs on
+marked.dev is [motion.md](motion.md).
+
 Use this file when a design needs taste beyond the rules: when the user says "make it look like a Dribbble shot",
 when the page is honest but plain, or when you want a second visual direction. Borrow the craft, never a designer's
 exact layout, brand or illustrations; credit them when the user asks where an idea came from.

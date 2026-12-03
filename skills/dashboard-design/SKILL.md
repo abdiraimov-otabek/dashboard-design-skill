@@ -1,11 +1,12 @@
 ---
 name: dashboard-design
-description: Clean, honest dashboard UI for web and SwiftUI — KPI cards, charts, heatmaps, bullet graphs, funnels, cohort grids, uptime bars, leaderboards, comparison periods, ranked breakdowns, date range pickers, filters, empty and loading states, wide and phone layouts, ten playbooks (SaaS revenue, product, e-commerce, ads, AI usage, ops, support, finance, school) and eight named layouts, plus a screenshot QA pass. Use when building, redesigning or critiquing an analytics, revenue, metrics, school or admin dashboard, a stats page, or any data-heavy screen.
+description: Clean, honest dashboard UI for web and SwiftUI — KPI cards, charts, heatmaps, bullet graphs, funnels, cohort grids, uptime bars, leaderboards, trace waterfalls, comparison periods, ranked breakdowns, date range pickers, filters, empty and loading states, motion and interaction (hover scrub, live numbers, drill-through, bulk actions), wide and phone layouts, ten playbooks (SaaS revenue, product, e-commerce, ads, AI usage, ops, support, finance, school) and eight named layouts, plus a screenshot QA pass. Use when building, redesigning or critiquing an analytics, revenue, metrics, school or admin dashboard, a stats page, or any data-heavy screen.
 ---
 
 # Dashboard design
 
-Distilled from 127 shipped dashboard screens, 64 dashboard posts by designers on X, the field's classics (Stephen
+Distilled from 127 shipped dashboard screens, 64 dashboard posts by designers on X, 104 motion references on
+marked.dev, the field's classics (Stephen
 Few, Edward Tufte, Cole Nussbaumer Knaflic, Cleveland & McGill, Nielsen Norman Group), two full teardowns, and real
 redesigns where every rule below was broken once, seen on a screenshot, and fixed. Sources:
 [references/sources.md](references/sources.md).
@@ -51,8 +52,9 @@ The perception behind these words (encoding ladder, colour rules, scales, bullet
 5. **Build each component from its pattern** in [references/components.md](references/components.md), reusing the
    code in [references/snippets.md](references/snippets.md) (web) or [references/swiftui.md](references/swiftui.md)
    (SwiftUI, Swift Charts) where it fits; snippets are React + Tailwind, so on plain HTML translate the classes to
-   CSS on the same tokens. Done when every component follows its pattern or its deviation is written in a short
-   comment block at the top of the page's file.
+   CSS on the same tokens. Hover, live numbers, drill-through, panels and bulk actions follow
+   [references/motion.md](references/motion.md). Done when every component follows its pattern or its deviation
+   is written in a short comment block at the top of the page's file.
 6. **Design every state**: loading, stale (old data while new loads), error, empty, tiny data, sample data
    (components.md → States). Done when each panel has been seen in each state.
 7. **Run the QA pass**: [references/qa.md](references/qa.md) (web: three widths) or swiftui.md → QA pass (native:
@@ -97,6 +99,9 @@ the worked example of that failure and its fix:
 - **Controls are custom and calm**: a popover calendar for dates; a menu grid for phone navigation; segmented tabs
   that shrink rather than scroll.
 - **Density**: 14 px base text, 16 px icons, 1 / 1.2 / 1.5 stroke, medium weight over semibold ([tokens.md](references/tokens.md)).
+- **Motion has a job**: show what you point at, show that a value changed, or show where something went. Numbers
+  are final on load (no count-up), charts morph instead of redrawing, nothing loops on a settled screen, and
+  reduced motion turns it all off ([motion.md](references/motion.md)).
 - **Width grows with the screen** on dashboards: more columns, never a narrow column floating in white space.
 
 ## Sign-off

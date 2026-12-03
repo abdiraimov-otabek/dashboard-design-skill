@@ -260,3 +260,17 @@ HStack(spacing: 2) {
 }
 .accessibilityElement(children: .ignore).accessibilityLabel("\(name): \(pct, specifier: "%.2f")% uptime")
 ```
+
+## Trace waterfall
+
+```swift
+// One BarMark per step on a shared time axis: xStart/xEnd in seconds from the run's start.
+Chart(steps) { s in
+    BarMark(xStart: .value("Start", s.start), xEnd: .value("End", s.start + s.duration), y: .value("Step", s.name))
+        .foregroundStyle(s.failed ? Color.orange : s.isWait ? Color.secondary.opacity(0.3) : Color.accentColor)
+        .annotation(position: .trailing) { Text(s.duration, format: .number.precision(.fractionLength(1))).font(.caption).monospacedDigit() }
+}
+.chartXAxisLabel("s")
+```
+
+Motion on Apple platforms (rolling numbers, scrub, reduced motion, status symbols): motion.md → Code (SwiftUI).

@@ -60,7 +60,9 @@ Each playbook gives: the **question**, the **numbers** (3–6, in order), the **
 - Problems: daily cost above 1.5× the 7-day median; error rate above 2%; one model or user over 50% of cost;
   p95 latency above the target.
 - Main view: cost by day stacked by model (six at most, the rest as "Other"); a leaderboard of models or users with
-  cost, share and delta. Always show "data through <time>": usage often arrives late.
+  cost, share and delta. Always show "data through <time>": usage often arrives late. A run or request opens its
+  trace waterfall (components.md); a quota, budget or context limit is a meter with its cap and its action
+  ("175.6K of 200K" + Compact; motion.md).
 - Layout: Leaderboard, or Control center. Look at: OpenRouter (freshness label, leaderboard); heysatya's AI panel as actions.
 
 ## 7. Ops and uptime
@@ -69,7 +71,8 @@ Each playbook gives: the **question**, the **numbers** (3–6, in order), the **
 - Numbers: overall state · services down or degraded · p75 latency · error rate · open incidents
 - Problems: any service down; latency above 2× its baseline for 10 minutes; error rate above 1%; a cron or queue
   that missed its last run.
-- Main view: one row of daily bars per service, colour only on bad days; the open incident's timeline above.
+- Main view: one row of daily bars per service, colour only on bad days; the open incident's timeline above. A
+  failed deploy or job opens its trace waterfall, the failed step the only warm bar.
 - Layout: Status board, or Wall for a TV. Look at: OpenStatus, Claude Status, Grafana.
 
 ## 8. Support desk

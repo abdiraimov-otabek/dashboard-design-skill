@@ -284,6 +284,23 @@ For: explaining a spike without a sentence ("HN post", "price change", "outage")
   the tooltip. Up to five per chart; a toggle ("Annotations") when there are more.
 - Annotations come from data (deploys, posts, incidents, campaign starts), never typed into the chart by hand.
 
+## Trace waterfall
+
+For: where the time went in one run (an agent run, a request trace, a build and deploy, a job pipeline).
+
+- One row per step: name (with its tool or service muted), a bar on **one shared time axis** starting at the step's
+  start, the duration right-aligned and tabular. Nested steps indent under their parent.
+- Work in the entity hue; waiting (queued, rate-limited, waiting on a human) hatched grey, so the eye separates
+  slow work from idle time. A failed step is the only warm bar, with its error in the tooltip.
+- The slowest step's duration in ink weight; the rest ink-2. A summary line above: "17.3 s · 14 steps · slowest:
+  search 6.1 s".
+- Long waits squash the axis: draw them compressed with a break mark, and offer "Show waits to scale" as a toggle
+  (Zafar Ismatullaev's trace view redraws the waiting time to scale on demand).
+- Condensed form for a list of runs or a card: one segmented bar of the steps in order, ending on the result word
+  ("Live", "Failed") and the total time (Charles Postiaux's deploy log). It opens the full waterfall.
+- Live run: rows append as steps start, the running step's bar grows with a timer; nothing else moves
+  (motion.md).
+
 ## Tables and recent activity
 
 - Hairline row separators, muted date column, right-aligned amounts, small source chips with favicons.

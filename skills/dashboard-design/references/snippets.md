@@ -327,3 +327,26 @@ export function Uptime({ name, days, pct }: { name: string; days: { date: string
   </g>
 ))}
 ```
+
+## Trace waterfall
+
+```tsx
+/** One shared time axis; work in the entity hue, waits hatched grey, a failed step warm. ms values from the trace. */
+type Step = { id: string; name: string; tool?: string; start: number; ms: number; kind: 'work' | 'wait'; failed?: boolean; error?: string; depth?: number };
+const total = Math.max(...steps.map(s => s.start + s.ms));
+const slowest = steps.reduce((a, s) => (s.ms > a.ms ? s : a));
+const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+<p className="text-[13px] text-muted tnum">{secs(total)} · {steps.length} steps · slowest: {slowest.name} {secs(slowest.ms)}</p>
+<ul>{steps.map(s => (
+  <li key={s.id} className="grid grid-cols-[minmax(8rem,14rem)_1fr_4rem] items-center gap-3 py-1 text-[13px]">
+    <span className="truncate" style={{ paddingLeft: (s.depth ?? 0) * 12 }}>{s.name}{s.tool && <span className="text-muted"> · {s.tool}</span>}</span>
+    <span className="relative h-2.5">
+      <span data-tip={s.failed ? s.error : `${s.name}: ${secs(s.ms)}`} className="absolute inset-y-0 min-w-[2px] rounded-[3px]"
+        style={{ left: `${(100 * s.start) / total}%`, width: `${(100 * s.ms) / total}%`,
+          background: s.failed ? 'var(--color-warn)' : s.kind === 'wait'
+            ? 'repeating-linear-gradient(45deg, var(--color-line-strong) 0 2px, transparent 2px 5px)' : 'var(--color-accent)' }} />
+    </span>
+    <span className={`text-right tnum ${s.id === slowest.id ? 'text-ink font-medium' : 'text-ink-2'}`}>{secs(s.ms)}</span>
+  </li>))}
+</ul>
+```

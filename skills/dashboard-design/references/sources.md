@@ -106,6 +106,26 @@ Salung Prastyo, Bagus Fikri and others), with counts and what to steal: [inspira
 - **SaaSFrame, Dribbble** (popular "analytics dashboard", "date range picker", "KPI cards") — good for compact
   picker patterns; also the clearest catalogue of AI-looking tells to avoid (glass, neon, 3D icons, 3-slice donuts).
 
+## Motion references (marked.dev, 3 Dec 2026)
+
+[marked.dev](https://marked.dev/explore?tag=data) collects short videos of real interfaces, each credited to its
+maker and linked to the original post. 104 refs were studied for motion.md: all 36 tagged Data, and 68 more tagged
+Chart, Table, Counter, Timeline, Status or Dashboard. The makers each pattern came from are named where it is
+described. The ones that taught the most:
+
+- **Noe** — an incident log where every chart signal opens its table; "The living balance", on balances that
+  round or truncate honestly while their digits hold their place; a status icon that morphs between states.
+- **M A L** — cash-flow and asset cards where hovering a bar swaps the card's headline to that day.
+- **Lorenzo Cabra** — an expenses ring filled from its legend (the most liked Data ref); a context meter with its
+  cap and a Compact action.
+- **Flo** — a usage chart whose tooltip breaks each day down by tool; a context window on a dot grid; agent trees
+  and run cards.
+- **Charles Postiaux** — a deploy log that condenses into a segmented duration bar ending on "Live".
+- **Max Podgorski** — the floating bulk-action bar; an activity feed that adds entries one by one.
+- **Zafar Ismatullaev** — a trace waterfall with a toggle that redraws waiting time to scale.
+- **Chloé** — TabularTimer: the same clock in proportional and tabular figures, side by side.
+- **pablo, Kevin** — status indicators with a distinct shape per state.
+
 ## Designers on X (searched 9 Nov 2026, top posts for "dashboard design" and "saas dashboard ui")
 
 The strongest recent dashboards came from a small group posting finished screens, not templates. Look at their

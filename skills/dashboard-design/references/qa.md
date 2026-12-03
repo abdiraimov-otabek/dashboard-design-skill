@@ -1,7 +1,8 @@
 # QA pass
 
-Run it before showing anyone, and before every UI commit. Look at every screenshot (open the PNG); reading the code
-is not seeing the screen.
+Run it before showing anyone, and before every UI commit. Look at every screenshot: open the PNG with your
+image-viewing tool (Read in Claude Code, view_image in Codex, read_file in Gemini CLI, or attach it in Cursor and
+Copilot); reading the code is not seeing the screen.
 
 ## Known totals (numbers before pixels)
 
@@ -65,7 +66,8 @@ Done when the landing order matches the question and the problem list.
 - Widths: **3440** (ultrawide), **1440** (laptop), **375** (phone, full page).
 - Capture: each mode or tab, a selected tile, the date menu open, the custom calendar mid-pick (start set,
   hovering) and complete, the filter menu, the phone menu open, an empty account, dark theme, a tooltip open, an
-  action taken (the flag after "remind").
+  action taken (the flag after "remind"). With motion (motion.md → QA): mid-scrub, the bulk bar open, a panel
+  open over its list, reduced motion on, and a first capture right after load with every number already final.
 - Crop to the component (`locator.screenshot()` or `clip`) to judge details; full page to judge balance.
 - Verify layout by measurement when unsure: `getComputedStyle(el).gridTemplateColumns`, and on phones
   `document.documentElement.scrollWidth === innerWidth`.
@@ -110,6 +112,11 @@ Done when the landing order matches the question and the problem list.
 | "Nothing urgent" on an account with no data | A setup step: no data is not good news |
 | Names truncated on phones while avatars and chips stay | Drop decorations first; fold their facts into the second line |
 | The same error text in every card | One page-level note |
+| Numbers that count up or bars that grow on page load | Final values on load; animate only later changes |
+| A chart that wipes and redraws from zero on every filter | Morph each bar or line from its old value to its new one |
+| A ticking number or timer that twitches sideways | Tabular figures on every number that can change |
+| Rows that reshuffle under the pointer as live data arrives | Hold the order while hovered; a "3 new" pill instead |
+| A compact balance rounded up ($999,999 shown as $1.0M) | Truncate: $999.9K; exact value in the tooltip |
 
 ## Tailwind v4 gotchas met in practice
 

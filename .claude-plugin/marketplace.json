@@ -1,13 +1,13 @@
 {
   "name": "dashboard-design-skill",
   "owner": { "name": "Otabek Abdiraimov", "url": "https://github.com/abdiraimov-otabek" },
-  "metadata": { "description": "A Claude Code skill for designing clean, honest analytics and revenue dashboards." },
+  "metadata": { "description": "An agent skill (Claude Code, Codex, Gemini CLI, Cursor) for designing clean, honest analytics and revenue dashboards." },
   "plugins": [
     {
       "name": "dashboard-design",
       "source": "./",
-      "description": "Clean, honest, wordless dashboard UI: KPI cards, charts, heatmaps, bullet graphs, comparisons, ranked lists, date pickers, states, layouts and a screenshot QA pass.",
-      "version": "2.2.1"
+      "description": "Clean, honest, wordless dashboard UI: KPI cards, charts, heatmaps, bullet graphs, comparisons, ranked lists, date pickers, states, motion, trace waterfalls, layouts and a screenshot QA pass.",
+      "version": "2.3.0"
     }
   ]
 }
