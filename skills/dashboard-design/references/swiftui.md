@@ -19,8 +19,13 @@ Swift Charts, and replaces the browser QA with a simulator one. Targets iOS 17 /
 extension Double {
     var compact: String { formatted(.number.notation(.compactName).precision(.fractionLength(0...1)).rounded(rule: .towardZero)) } // 1.2K; 999,999 → 999.9K, never 1M
     var usd: String { formatted(.currency(code: "USD").precision(.fractionLength(0))) }
-    /// Share of a total in percent: never "0.0%" for a real but tiny share.
-    var share: String { self == 0 ? "0%" : self < 0.1 ? "<0.1%" : self < 1 ? String(format: "%.1f%%", self) : "\(Int(rounded()))%" }
+    /// Share of a total in percent: never "0.0%" for a real but tiny share. Locale-aware ("0,5 %" in French).
+    var share: String {
+        func percent(_ v: Double, _ digits: Int) -> String {
+            (v / 100).formatted(.percent.precision(.fractionLength(digits)).rounded(rule: .toNearestOrAwayFromZero))
+        }
+        return self == 0 ? percent(0, 0) : self < 0.1 ? "<" + percent(0.1, 1) : percent(self, self < 0.95 ? 1 : 0)
+    }
 }
 ```
 
