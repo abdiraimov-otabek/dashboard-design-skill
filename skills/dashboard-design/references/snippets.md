@@ -12,8 +12,8 @@ const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFracti
 const compactUsd = new Intl.NumberFormat('en', { style: 'currency', currency: 'USD', notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1, roundingMode: 'trunc' }); // $999.9K, $4K
 export const int = (n: number) => Math.round(n).toLocaleString('en');
 export const usd = (n: number, digits = 0) => n.toLocaleString('en', { style: 'currency', currency: 'USD', maximumFractionDigits: digits });
-/** Share of a total: never "0.0%" for a real but tiny share. */
-export const share = (v: number) => (v === 0 ? '0%' : v < 0.1 ? '<0.1%' : v < 1 ? v.toFixed(1) + '%' : Math.round(v) + '%');
+/** Share of a total: never "0.0%" for a real but tiny share, never "1.0%" (0.95 and up rounds to "1%"). */
+export const share = (v: number) => (v === 0 ? '0%' : v < 0.1 ? '<0.1%' : v < 0.95 ? v.toFixed(1) + '%' : Math.round(v) + '%');
 /** Seconds as a duration; round first, so 119.6 is "2m 0s", not "1m 60s". */
 export const duration = (s: number) => { const t = Math.round(s); return t >= 60 ? `${Math.floor(t / 60)}m ${t % 60}s` : `${t}s`; };
 export const plural = (n: number, word: string) => `${int(n)} ${word}${n === 1 ? '' : 's'}`;
